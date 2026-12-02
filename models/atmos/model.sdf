@@ -3,6 +3,6 @@
   <include>
     <pose>0 0 0 0 0 0</pose>
     <!-- model from a single instance -->
-    <uri>https://fuel.gazebosim.org/1.0/proque/models/atmos</uri>
+    <uri>https://fuel.gazebosim.org/1.0/ekrantz/models/atmos</uri>
   </include>
 </sdf>
