@@ -205,6 +205,9 @@
         <update_rate>250</update_rate>
         <pose>-0.0412 0 -0.162 0 0 3.14</pose>
         <imu>
+          <orientation_reference_frame>
+            <localization>ENU</localization>
+          </orientation_reference_frame>
           <angular_velocity>
             <x>
               <noise type="gaussian">
