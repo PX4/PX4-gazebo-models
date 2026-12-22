@@ -11,7 +11,6 @@ jobs:
         strategy:
           fail-fast: false
           matrix:
-            # Each Ubuntu LTS with the Python version it ships
             include:
               - os: ubuntu-22.04
                 python: '3.10'
