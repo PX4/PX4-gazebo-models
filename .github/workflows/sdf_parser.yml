@@ -10,7 +10,6 @@ jobs:
         strategy:
           fail-fast: false
           matrix:
-            # Gazebo Harmonic on 24.04, Jetty on 26.04
             include:
               - os: ubuntu-24.04
                 sdformat: libsdformat14-dev
