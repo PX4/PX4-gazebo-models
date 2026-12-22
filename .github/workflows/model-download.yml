@@ -8,7 +8,19 @@ on:
 
 jobs:
     test:
-        runs-on: ubuntu-24.04
+        strategy:
+          fail-fast: false
+          matrix:
+            # Each Ubuntu LTS with the Python version it ships
+            include:
+              - os: ubuntu-22.04
+                python: '3.10'
+              - os: ubuntu-24.04
+                python: '3.12'
+              - os: ubuntu-26.04
+                python: '3.14'
+
+        runs-on: ${{ matrix.os }}
 
         steps:
         - name: Checkout repository
@@ -17,7 +29,7 @@ jobs:
         - name: Set up Python
           uses: actions/setup-python@v6
           with:
-            python-version: '3.12'
+            python-version: ${{ matrix.python }}
 
         - name: Install dependencies
           run: |
