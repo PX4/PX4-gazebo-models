@@ -1,9 +1,8 @@
-cmake_minimum_required(VERSION 2.8 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.22)
+project(check_sdf CXX)
 
-find_package(sdformat14 REQUIRED) # sdformat7 or higher
-
-include_directories(${SDFormat_INCLUDE_DIRS})
-link_directories(${SDFormat_LIBRARY_DIRS})
+# The package is sdformat14 in Gazebo Harmonic and sdformat in Jetty
+find_package(sdformat NAMES sdformat sdformat14 REQUIRED)
 
 add_executable(check_sdf check_sdf.cc)
 target_link_libraries(check_sdf ${SDFormat_LIBRARIES})

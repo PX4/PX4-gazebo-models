@@ -7,7 +7,17 @@ on:
 
 jobs:
     build:
-        runs-on: ubuntu-24.04
+        strategy:
+          fail-fast: false
+          matrix:
+            # Gazebo Harmonic on 24.04, Jetty on 26.04
+            include:
+              - os: ubuntu-24.04
+                sdformat: libsdformat14-dev
+              - os: ubuntu-26.04
+                sdformat: libsdformat16-dev
+
+        runs-on: ${{ matrix.os }}
 
         steps:
             - name: Checkout code
@@ -19,11 +29,10 @@ jobs:
               id: install-packages
               run: |
                 sudo apt install -y build-essential cmake python3-pip wget lsb-release gnupg curl
-                # Gazebo Harmonic is not packaged for Ubuntu releases after 24.04
                 sudo wget https://packages.osrfoundation.org/gazebo.gpg -O /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
                 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
                 sudo apt-get update
-                sudo apt install -y libsdformat14-dev libsdformat14
+                sudo apt install -y ${{ matrix.sdformat }}
 
             - name: Build check_sdf
               id: build-check-sdf
