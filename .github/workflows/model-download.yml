@@ -8,16 +8,27 @@ on:
 
 jobs:
     test:
-        runs-on: ubuntu-latest
+        strategy:
+          fail-fast: false
+          matrix:
+            include:
+              - os: ubuntu-22.04
+                python: '3.10'
+              - os: ubuntu-24.04
+                python: '3.12'
+              - os: ubuntu-26.04
+                python: '3.14'
+
+        runs-on: ${{ matrix.os }}
 
         steps:
         - name: Checkout repository
-          uses: actions/checkout@v4
+          uses: actions/checkout@v6
 
         - name: Set up Python
-          uses: actions/setup-python@v3
+          uses: actions/setup-python@v6
           with:
-            python-version: 3.9
+            python-version: ${{ matrix.python }}
 
         - name: Install dependencies
           run: |

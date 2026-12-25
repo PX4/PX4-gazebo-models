@@ -7,11 +7,20 @@ on:
 
 jobs:
     build:
-        runs-on: ubuntu-latest
+        strategy:
+          fail-fast: false
+          matrix:
+            include:
+              - os: ubuntu-24.04
+                sdformat: libsdformat14-dev
+              - os: ubuntu-26.04
+                sdformat: libsdformat16-dev
+
+        runs-on: ${{ matrix.os }}
 
         steps:
             - name: Checkout code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v6
               with:
                 fetch-depth: 2
 
@@ -19,10 +28,10 @@ jobs:
               id: install-packages
               run: |
                 sudo apt install -y build-essential cmake python3-pip wget lsb-release gnupg curl
-                sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
-                wget http://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+                sudo wget https://packages.osrfoundation.org/gazebo.gpg -O /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
+                echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
                 sudo apt-get update
-                sudo apt install -y libsdformat14-dev libsdformat14
+                sudo apt install -y ${{ matrix.sdformat }}
 
             - name: Build check_sdf
               id: build-check-sdf
